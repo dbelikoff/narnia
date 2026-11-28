@@ -975,6 +975,8 @@
   .sh-t { flex: 1; min-width: 0; }
   .sh-t h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.05; font-size-adjust: none; }
   .sh-sub { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: var(--snow-70); }
+  .sh-sub > span { display: block; }
+  .sh-edit[hidden] { display: none; }
   .sh-edit { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; padding: 0; color: var(--amber); text-decoration: underline; text-decoration-color: rgba(244, 184, 96, .45); text-underline-offset: 4px; }
   .sh-edit:hover { text-decoration-color: var(--amber); }
   .sh-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(245, 242, 234, .24); color: var(--snow-90); transition: background-color .2s ease-out; }
@@ -1002,6 +1004,7 @@
   .cd small { font-size: 11px; line-height: 1; color: var(--amber); font-weight: 600; }
   .cd:hover { background: rgba(245, 242, 234, .14); }
   .cd.is-past { opacity: .3; cursor: default; }
+  .cd.is-empty { visibility: hidden; }
   .cd.is-past:hover { background: rgba(245, 242, 234, .07); }
   .cd.is-busy { background: transparent; box-shadow: inset 0 0 0 1px rgba(245, 242, 234, .1); color: rgba(245, 242, 234, .5); cursor: default; }
   .cd.is-busy span { text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -1049,6 +1052,7 @@
   .ds { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--hair); background: rgba(245, 242, 234, .03); text-align: left; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
   .ds:hover { background: rgba(245, 242, 234, .07); }
   .ds i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(245, 242, 234, .4); }
+  .ds span { min-width: 0; }
   .ds b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; }
   .ds small { display: block; font-size: 14px; color: var(--snow-70); font-variant-numeric: lining-nums tabular-nums; }
   .ds[aria-pressed="true"] { background: rgba(244, 184, 96, .08); box-shadow: inset 0 0 0 1.5px var(--amber); }
@@ -1579,7 +1583,7 @@
         <figure class="fun-photo"><img src="fun-dog.jpg" alt="Спаниель в леопардовой попоне на деревянной лестнице в лесу" loading="lazy"></figure>
         <div>
           <h3>Можно&nbsp;с&nbsp;собакой</h3>
-          <p>Ждем собак до&nbsp;10&nbsp;кг. В&nbsp;доме&nbsp;для&nbsp;нее будут лежанка, игрушка и&nbsp;миска.</p>
+          <p>Ждем собак до&nbsp;10&nbsp;кг. Лежанку, игрушку и&nbsp;миску для&nbsp;нее дадим.</p>
           <dl class="fun-prices"><div><dt>за питомца</dt><dd data-price="pet">1&nbsp;500&nbsp;₽</dd></div></dl>
           <a class="fun-link" href="https://t.me/narnia_pavlovka_reservation?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B5%D1%85%D0%B0%D1%82%D1%8C%20%D1%81%20%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%BE%D0%B9%E2%98%80%EF%B8%8F" target="_blank" rel="noopener">Забронировать с&nbsp;собакой</a>
         </div>
@@ -1808,18 +1812,18 @@
   var H = NB + '₽ в' + NB + 'час';
   var DOPS = {
     guest: { name: 'Дополнительный гость', sub: '1' + NB + '500' + NB + '₽, дополнительное спальное место', price: 1500, min: 1, max: 2, unit: 'чел', msg: 'доп. гость', img: 'dop-gost.jpg' },
-    pet: { name: 'Питомец', sub: '1' + NB + '500' + NB + '₽, лежанка, игрушка и' + NB + 'миска', price: 1500, min: 1, max: 2, unit: '', msg: 'питомец', img: 'dop-pitomec.jpg' },
+    pet: { name: 'Питомец', sub: '1' + NB + '500' + NB + '₽, дадим лежанку, игрушку и' + NB + 'миску', price: 1500, min: 1, max: 2, unit: '', msg: 'питомец', img: 'dop-pitomec.jpg' },
     banya: { name: 'Таежная баня', sub: '2' + NB + '500' + H + ', от' + NB + '2' + NB + 'часов', price: 2500, min: 2, max: 8, unit: 'ч', msg: 'баня', img: 'dop-banya.jpg' },
     chan: { name: 'Таежный чан', sub: '2' + NB + '500' + H + ', от' + NB + '2' + NB + 'часов', price: 2500, min: 2, max: 8, unit: 'ч', msg: 'таежный чан', icon: 'chan' },
     venik: { name: 'Веник', sub: '500' + NB + '₽', price: 500, msg: 'веник', toggle: true },
-    masla: { name: 'Эфирные' + NB + 'масла', sub: '500' + NB + '₽', price: 500, msg: 'эфирные масла', toggle: true },
+    masla: { name: 'Эфирные масла', sub: '500' + NB + '₽', price: 500, msg: 'эфирные масла', toggle: true },
     podushka: { name: 'Подушка с' + NB + 'сеном', sub: '500' + NB + '₽', price: 500, msg: 'подушка с сеном', toggle: true },
     snow: { name: 'Снегоход', sub: '5' + NB + '000' + H, price: 5000, min: 1, max: 6, unit: 'ч', msg: 'снегоход', img: 'dop-snegohod.jpg' },
     kvadro: { name: 'Квадроцикл', sub: 'двухместный, 5' + NB + '000' + H, price: 5000, min: 1, max: 6, unit: 'ч', msg: 'квадроцикл', img: 'dop-kvadro.jpg' },
     kater4: { name: 'Катер на' + NB + '4' + NB + 'места', sub: '6' + NB + '000' + H, price: 6000, min: 1, max: 6, unit: 'ч', msg: 'катер на 4 места' },
     kater10: { name: 'Катер на' + NB + '10' + NB + 'мест', sub: '8' + NB + '000' + H, price: 8000, min: 1, max: 6, unit: 'ч', msg: 'катер на 10 мест' },
     yurta: { name: 'Юрта', sub: '1' + NB + '500' + H + ', от' + NB + '2' + NB + 'часов', price: 1500, min: 2, max: 8, unit: 'ч', msg: 'юрта', img: 'dop-yurta.jpg' },
-    ugol: { name: 'Уголь' + NB + 'для' + NB + 'мангала', sub: '800' + NB + '₽', price: 800, msg: 'уголь', toggle: true },
+    ugol: { name: 'Уголь для' + NB + 'мангала', sub: '800' + NB + '₽', price: 800, msg: 'уголь', toggle: true },
     reshetka: { name: 'Решетка в' + NB + 'аренду', sub: '500' + NB + '₽', price: 500, msg: 'решетка в аренду', toggle: true }
   };
   // Порядок плиток в окне допов
@@ -1849,7 +1853,7 @@
   var qty = {};
   // Подписи с ценой собираются из цены (24 ноя), чтобы цену можно было менять в админке. {p} = «2 500 ₽»
   var SUBT = {
-    guest: '{p}, дополнительное спальное место', pet: '{p}, лежанка, игрушка и' + NB + 'миска',
+    guest: '{p}, дополнительное спальное место', pet: '{p}, дадим лежанку, игрушку и' + NB + 'миску',
     banya: '{p} в' + NB + 'час, от' + NB + '2' + NB + 'часов', chan: '{p} в' + NB + 'час, от' + NB + '2' + NB + 'часов',
     venik: '{p}', masla: '{p}', podushka: '{p}',
     snow: '{p} в' + NB + 'час', kvadro: 'двухместный, {p} в' + NB + 'час', kater4: '{p} в' + NB + 'час', kater10: '{p} в' + NB + 'час',
@@ -2152,25 +2156,25 @@
   }
 
   // ---------- окно брони: календарь дома и допы ----------
-  var sheet = $('sheet'), mType = null, mStep = 'ex', mR = { s: null, e: null }, mBusy = {}, calOff = 0, CAL_N = 35;
+  var sheet = $('sheet'), mType = null, mStep = 'ex', mR = { s: null, e: null }, mBusy = {}, calM = 0, CAL_N = 42, calK = [];
   var cells = $('cal-grid');
   for (var j = 0; j < CAL_N; j++) {
     (function (j) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'cd';
       b.addEventListener('click', function () {
-        var k = calOff + j;
-        if (k >= N) return;
+        var k = calK[j];
+        if (k === undefined || k < todayI) return;
         if (pickRange(mR, k, mBusy)) renderSheet();
       });
       cells.appendChild(b);
     })(j);
   }
-  $('cal-prev').addEventListener('click', function () { calOff = Math.max(0, calOff - CAL_N); renderSheet(); });
-  $('cal-next').addEventListener('click', function () { calOff = Math.min(N - CAL_N, calOff + CAL_N); renderSheet(); });
+  $('cal-prev').addEventListener('click', function () { calM = Math.max(0, calM - 1); renderSheet(); });
+  $('cal-next').addEventListener('click', function () { calM = Math.min(MV_MAX, calM + 1); renderSheet(); });
   $('cal-minus').addEventListener('click', function () { guests = Math.max(1, guests - 1); render(); });
   $('cal-plus').addEventListener('click', function () { guests = Math.min(8, guests + 1); render(); });
-  $('sh-edit').addEventListener('click', function () { goStep('cal'); });
+  $('sh-edit').addEventListener('click', function () { if (start !== null) calM = monthOf(start); goStep('cal'); });
   $('sh-next').addEventListener('click', function () {
     if (mR.s === null || mR.e === null || guests > TYPES[mType].max) return;
     start = mR.s; end = mR.e;
@@ -2190,7 +2194,7 @@
     mR = ok ? { s: start, e: end } : { s: null, e: null };
     if (step === 'ex' && !ok) step = 'cal';
     var from = mR.s !== null ? mR.s : start !== null ? start : todayI;
-    calOff = Math.min(Math.floor(from / 7) * 7, N - CAL_N);
+    calM = monthOf(from);
     var t = TYPES[type];
     $('sh-img').src = t.img;
     $('sh-title').textContent = t.name;
@@ -2245,17 +2249,21 @@
     var next = $('sh-next'), cta = $('sh-cta');
     if (mStep === 'cal') {
       // календарь дома
-      var f = days[calOff], l = days[Math.min(calOff + CAL_N, N) - 1];
-      $('cal-month').textContent = f.getMonth() === l.getMonth() ? NOM[f.getMonth()] : NOM[f.getMonth()] + ' – ' + NOM[l.getMonth()];
-      $('cal-prev').disabled = calOff <= Math.floor(todayI / 7) * 7;
-      $('cal-next').disabled = calOff + CAL_N >= N;
+      // целый месяц: пустые клетки до 1 числа и после последнего, всегда 6 рядов, чтобы окно не прыгало
+      var m0 = new Date(firstM.getFullYear(), firstM.getMonth() + calM, 1);
+      var lead = (m0.getDay() + 6) % 7, dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
+      $('cal-month').textContent = NOM[m0.getMonth()] + (m0.getFullYear() !== today.getFullYear() ? ' ' + m0.getFullYear() : '');
+      $('cal-prev').disabled = calM <= 0;
+      $('cal-next').disabled = calM >= MV_MAX;
       [].forEach.call(cells.children, function (el, j) {
-        var k = calOff + j, dd = days[k];
-        if (!dd) { el.hidden = true; return; }
-        el.hidden = false;
-        var first = dd.getDate() === 1 || j === 0;
-        el.innerHTML = (first ? '<small>' + MON[dd.getMonth()] + '</small>' : '') + '<span>' + dd.getDate() + '</span>';
-        el.setAttribute('aria-label', dd.getDate() + ' ' + GEN[dd.getMonth()] + (mBusy[k] ? ', занято' : ''));
+        var dn = j - lead + 1;
+        if (dn < 1 || dn > dim) { calK[j] = undefined; el.className = 'cd is-empty'; el.innerHTML = ''; el.disabled = true; el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); return; }
+        var dd = new Date(m0.getFullYear(), m0.getMonth(), dn), k = idx[iso(dd)];
+        if (k === undefined) k = -1;
+        calK[j] = k;
+        el.removeAttribute('aria-hidden');
+        el.innerHTML = '<span>' + dn + '</span>';
+        el.setAttribute('aria-label', dn + ' ' + GEN[dd.getMonth()] + (mBusy[k] ? ', занято' : ''));
         el.className = 'cd' + (k < todayI ? ' is-past' : '') + (k === todayI ? ' is-today' : '') + (mBusy[k] ? ' is-busy' : '') +
           (k === mR.s ? ' is-start' : '') + (k === mR.e ? ' is-end' : '') + (mR.e !== null && k > mR.s && k < mR.e ? ' is-in' : '');
         el.disabled = k < todayI;
@@ -2398,6 +2406,14 @@
       if (dd[1]) dd[1].textContent = money(pr.we);
       if (ny) ny.textContent = money(pr.ny) + ' за' + NB + 'сутки';
     });
+    // Отель «Ковчег» (26 ноя): своя строка в админке, в бронь и акцию не входит
+    var kv = document.getElementById('kovcheg'), kh = homes.kovcheg;
+    if (kv && kh) {
+      var kdd = kv.querySelectorAll('.price dd'), kny = kv.querySelector('.price-ny .nw');
+      if (kdd[0] && okPrice(kh.wd, 500)) kdd[0].textContent = money(kh.wd);
+      if (kdd[1] && okPrice(kh.we, 500)) kdd[1].textContent = money(kh.we);
+      if (kny && okPrice(kh.ny, 500)) kny.textContent = money(kh.ny) + ' за' + NB + 'сутки';
+    }
     // Блок акции: «от» самой низкой цены
     var sp = document.querySelectorAll('.sale-prices dd');
     if (sp.length === 2) {
