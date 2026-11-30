@@ -1238,6 +1238,13 @@
     .mgrid .day { height: 26px; border-radius: 8px; font-size: 14.5px; }
     .mgrid, .mwd { gap: 3px; }
   }
+  /* ПК: низ карточки дат одной высоты при любом выборе, кнопка не вылезает за рамку (30 ноя) */
+  @media (min-width: 900px) {
+    .book .book-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
+    .book .sel { min-width: 0; }
+    .book .sel b, .book .sel small { white-space: nowrap; }
+    .book .sel b { font-size: 25px; }
+  }
   .msel { position: relative; display: inline-flex; align-items: center; }
   .msel select { appearance: none; -webkit-appearance: none; height: 34px; padding: 0 36px 0 15px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(245, 242, 234, .07); color: var(--snow-90); font: inherit; font-size: 14px; cursor: pointer; }
   .msel select:hover { background: rgba(245, 242, 234, .12); }
@@ -1371,7 +1378,7 @@
       </div>
       <a class="cta" id="cta" href="#doma">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="full">Показать свободные дома</span><span class="short">Показать</span>
+        <span class="full">Показать дома</span><span class="short">Показать</span>
       </a>
     </div>
     <p class="hint">Покажем дома, свободные на эти даты, с ценой за весь отдых</p>
@@ -2118,10 +2125,9 @@
   function renderMonth() {
     var m0 = new Date(firstM.getFullYear(), firstM.getMonth() + mv, 1);
     var lead = (m0.getDay() + 6) % 7, dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
-    var rows = Math.ceil((lead + dim) / 7);
     [].forEach.call(mbox.children, function (el, c) {
       var dn = c - lead + 1, inM = dn >= 1 && dn <= dim;
-      el.hidden = c >= rows * 7;
+      el.hidden = false; // всегда 6 строк: карточка не меняет высоту от месяца к месяцу (30 ноя)
       el.className = 'day';
       if (!inM) { el.classList.add('is-empty'); cellK[c] = undefined; el.firstChild.textContent = ''; return; }
       var d = new Date(m0.getFullYear(), m0.getMonth(), dn), k = idx[iso(d)];
