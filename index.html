@@ -1246,6 +1246,18 @@
     .book .sel b { font-size: 25px; }
   }
   .msel { position: relative; display: inline-flex; align-items: center; }
+  /* ПК: стрелки месяцев и серые дни соседних месяцев (1 дек) */
+  .mnav { display: flex; align-items: center; gap: 6px; }
+  .mstep { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(245, 242, 234, .07); display: grid; place-items: center; color: var(--amber); cursor: pointer; transition: background .2s, opacity .2s; }
+  .mstep svg { width: 16px; height: 16px; }
+  .mstep:hover { background: rgba(245, 242, 234, .14); }
+  .mstep:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .mstep:disabled { opacity: .3; cursor: default; background: transparent; }
+  .mgrid .day.is-other:not(.is-start):not(.is-end):not(.is-in):not(.is-busy):not(.is-past) { background: rgba(245, 242, 234, .03); color: rgba(245, 242, 234, .42); }
+  .mgrid .day.is-other:not(.is-start):not(.is-end):not(.is-in):not(.is-busy):not(.is-past):hover { background: rgba(245, 242, 234, .1); color: var(--snow-70); }
+  .mgrid .day.is-other.is-past { color: rgba(245, 242, 234, .14); }
+  .mgrid .day.is-other.is-busy { color: rgba(245, 242, 234, .3); }
+  @media (max-width: 899px) { .mstep { display: none; } }
   .msel select { appearance: none; -webkit-appearance: none; height: 34px; padding: 0 36px 0 15px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(245, 242, 234, .07); color: var(--snow-90); font: inherit; font-size: 14px; cursor: pointer; }
   .msel select:hover { background: rgba(245, 242, 234, .12); }
   .msel select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
@@ -1363,10 +1375,14 @@
   <div class="book" id="daty">
     <div class="book-head">
       <span class="book-label">Свободные дома</span>
+      <div class="mnav">
+      <button type="button" class="mstep" id="mprev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <label class="msel">
         <select id="msel" aria-label="Выбрать месяц"></select>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </label>
+      <button type="button" class="mstep" id="mnext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
     <div class="days" id="days"></div>
     <div class="mwd" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
@@ -2126,14 +2142,14 @@
     var m0 = new Date(firstM.getFullYear(), firstM.getMonth() + mv, 1);
     var lead = (m0.getDay() + 6) % 7, dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
     [].forEach.call(mbox.children, function (el, c) {
-      var dn = c - lead + 1, inM = dn >= 1 && dn <= dim;
       el.hidden = false; // всегда 6 строк: карточка не меняет высоту от месяца к месяцу (30 ноя)
       el.className = 'day';
-      if (!inM) { el.classList.add('is-empty'); cellK[c] = undefined; el.firstChild.textContent = ''; return; }
-      var d = new Date(m0.getFullYear(), m0.getMonth(), dn), k = idx[iso(d)];
+      // до 1-го и после конца месяца серые дни соседних месяцев, их тоже можно выбрать (1 дек)
+      var d = new Date(m0.getFullYear(), m0.getMonth(), c - lead + 1), k = idx[iso(d)];
+      if (d.getMonth() !== m0.getMonth()) el.classList.add('is-other');
       cellK[c] = k === undefined ? -1 : k;
-      el.firstChild.textContent = dn;
-      el.setAttribute('aria-label', dn + ' ' + GEN[d.getMonth()]);
+      el.firstChild.textContent = d.getDate();
+      el.setAttribute('aria-label', d.getDate() + ' ' + GEN[d.getMonth()]);
       if (d < today || k === undefined) { el.classList.add('is-past'); return; }
       if (+d === +today) el.classList.add('is-today');
       el.classList.toggle('is-busy', !!busy[k]);
@@ -2142,7 +2158,13 @@
       el.classList.toggle('is-in', end !== null && k > start && k < end);
     });
     if (desk.matches) msel.value = mv;
+    $('mprev').disabled = mv <= 0;
+    $('mnext').disabled = mv >= MV_MAX;
   }
+  // стрелки по бокам от списка месяцев (ПК, 1 дек)
+  function stepMonth(dl) { mv = Math.max(0, Math.min(MV_MAX, mv + dl)); msel.value = mv; renderMonth(); }
+  $('mprev').addEventListener('click', function () { stepMonth(-1); });
+  $('mnext').addEventListener('click', function () { stepMonth(1); });
   desk.addEventListener('change', function () { render(); });
   // Месяц из списка: на ПК показывает сетку месяца, на телефоне лента плавно едет к его первому числу
   msel.addEventListener('change', function () {
