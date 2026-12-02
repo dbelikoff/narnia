@@ -398,6 +398,11 @@
   .modul-t .price div + div { padding-left: 32px; }
   .modul-n { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--snow-70); text-wrap: pretty; }
   .modul-t .pick { margin-top: 22px; }
+  /* узкий ПК (900–1179): фото сверху крупно, текст под ними, иначе фото мелкие, а заголовок вылезает из колонки (2 дек) */
+  @media (min-width: 900px) and (max-width: 1179px) {
+    .modul { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .modul-t { max-width: 640px; }
+  }
   /* как добраться (30 ноя) */
   .road { padding: 24px var(--pad) 140px; background: var(--night-2); }
   .road-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: center; max-width: 1312px; margin: 0 auto; }
@@ -1246,6 +1251,31 @@
     .book .sel b { font-size: 25px; }
   }
   .msel { position: relative; display: inline-flex; align-items: center; }
+  /* узкий ПК и iPad боком (900–1099): меню в одну строку; метка, которая наезжает на текст или уходит за край, прячется (2 дек) */
+  @media (min-width: 900px) { .links a, .nav-cta { white-space: nowrap; } }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .nav { gap: 16px; padding-right: 24px; }
+    .links a { padding: 7px 11px; }
+    .nav-cta { padding: 11px 14px; }
+  }
+  .hero .pin.pin-off { display: none; }
+  /* узкий ПК: заголовки секций чуть меньше, чтобы длинные слова («водохранилища») не выходили из колонки (2 дек) */
+  @media (min-width: 900px) and (max-width: 1099px) { .h2 { font-size: 62px; } }
+  /* баня на узком ПК: подпись «Терраса у бани» слева от точки, иначе уходит за правый край (2 дек) */
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .banya .pin:nth-child(3)::before { left: auto; right: 11px; top: -.5px; width: var(--len); height: 1px; }
+    .banya .pin:nth-child(3) .tag { left: auto; right: calc(var(--len) + 17px); top: 0; transform: translateY(-50%); animation-name: reveal-xl; }
+  }
+  /* 320 px: «покажем свободные дома» одним куском не влезал и раздвигал страницу вбок (2 дек) */
+  @media (max-width: 389px) { .final-h { font-size: 28px; } }
+  @media (max-width: 374px) {
+    .final-h { font-size: 26px; }
+    .modul-t h3 { font-size: 27px; }
+    .dt-name { font-size: 15px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 340px) {
+    .rev-card p { font-size: 18px; }
+  }
   /* ПК: стрелки месяцев и серые дни соседних месяцев (1 дек) */
   .mnav { display: flex; align-items: center; gap: 6px; }
   .mstep { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(245, 242, 234, .07); display: grid; place-items: center; color: var(--amber); cursor: pointer; transition: background .2s, opacity .2s; }
@@ -1615,7 +1645,7 @@
       <div class="modul-t">
         <h3>Модульные бани <em>на&nbsp;Нарнии&nbsp;Остров</em></h3>
         <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>Нарния Остров, рядом с&nbsp;А-фреймами</p>
-        <p>Две бани на&nbsp;острове, рядом с&nbsp;домами. Парная, крыльцо с&nbsp;террасой, веник и&nbsp;масла можно взять так&nbsp;же, как в&nbsp;таежной бане.</p>
+        <p>Две бани на&nbsp;острове, рядом с&nbsp;домами. Парная, крыльцо с&nbsp;террасой, веник и&nbsp;масла можно взять так&nbsp;же, как&nbsp;в&nbsp;таежной бане.</p>
         <dl class="price">
           <div><dt>За час</dt><dd data-price="banya">2&nbsp;500&nbsp;₽</dd></div>
           <div><dt>Минимум 2&nbsp;часа</dt><dd data-price="banya" data-mult="2">5&nbsp;000&nbsp;₽</dd></div>
@@ -1671,8 +1701,8 @@
       <article class="fun-row">
         <figure class="fun-photo"><img src="fun-dog.jpg" alt="Спаниель в леопардовой попоне на деревянной лестнице в лесу" loading="lazy"></figure>
         <div>
-          <h3>Можно&nbsp;с&nbsp;собакой</h3>
-          <p>Ждем собак до&nbsp;10&nbsp;кг. Лежанку, игрушку и&nbsp;миску для&nbsp;нее дадим.</p>
+          <h3>Можно с&nbsp;собакой</h3>
+          <p>Ждем собак до&nbsp;10&nbsp;кг. Лежанку,&nbsp;игрушку и&nbsp;миску для&nbsp;нее дадим.</p>
           <dl class="fun-prices"><div><dt>за питомца</dt><dd data-price="pet">1&nbsp;500&nbsp;₽</dd></div></dl>
           <a class="fun-link" href="https://t.me/narnia_pavlovka_reservation?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B5%D1%85%D0%B0%D1%82%D1%8C%20%D1%81%20%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%BE%D0%B9%E2%98%80%EF%B8%8F" target="_blank" rel="noopener">Забронировать с&nbsp;собакой</a>
         </div>
@@ -1698,11 +1728,11 @@
   <div class="rev-stage" id="rev-stage" role="group" aria-roledescription="карусель" aria-label="Отзывы гостей" aria-live="polite">
     <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">К</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Вернулись сюда второй раз за сезон, и это лучшее доказательство, как тут здорово! В&nbsp;августе&nbsp;покорила баня с выходом к реке (прыгать в воду после пара — просто кайф!) и теплые посиделки на веранде.</p></blockquote><figcaption>— Ксения, октябрь</figcaption></figure>
     <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">С</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Отличная туристическая база, шикарный дом: новый ремонт, интерьер, техника. Отличный&nbsp;вид&nbsp;на&nbsp;Павловское водохранилище, иллюминация. Развлечения&nbsp;на&nbsp;базе, баня на дровах. Сервис&nbsp;на&nbsp;высшем&nbsp;уровне!</p></blockquote><figcaption>— Сергей, февраль</figcaption></figure>
-    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">Д</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Выбирали Ваш комплекс из многочисленных вариантов, отмечали сразу 2 дня рождения. С&nbsp;первой же минуты поняли, что приехали не зря. У&nbsp;вас&nbsp;ПЕРВОКЛАСНЫЙ СЕРВИС!!! Отдельное&nbsp;спасибо за суперскую баньку и покатушки на квадриках. Обязательно вернемся&nbsp;вновь!</p></blockquote><figcaption>— Данила, июнь</figcaption></figure>
+    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">Д</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Выбирали Ваш комплекс из многочисленных вариантов, отмечали сразу 2 дня рождения. С&nbsp;первой же минуты поняли, что приехали не зря. У&nbsp;вас&nbsp;ПЕРВОКЛАСНЫЙ СЕРВИС!!! Отдельное&nbsp;спасибо за суперскую баньку и покатушки на квадриках. Обязательно&nbsp;вернемся&nbsp;вновь!</p></blockquote><figcaption>— Данила, июнь</figcaption></figure>
     <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">В</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Абсолютная перезагрузка. Легкое&nbsp;дыхание, глубочайший сон после бани и полное ощущение покоя. Здесь&nbsp;удивительным&nbsp;образом отдыхает не только тело, но и разум — мысли становятся ясными, а усталость исчезает без&nbsp;следа.</p></blockquote><figcaption>— Василиса, июль</figcaption></figure>
     <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">Р</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Очень сказочное место, тихо, красиво, в доме уютно, очень тепло. Продумано&nbsp;все&nbsp;до&nbsp;мелочей, баня отличная. Подросткам&nbsp;трудно&nbsp;угодить, но&nbsp;нашим&nbsp;понравилось.</p></blockquote><figcaption>— Регина, март</figcaption></figure>
-    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">Л</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Отличная база отдыха! Все&nbsp;свежее,&nbsp;новенькое, в домиках идеальная чистота и есть все необходимое. Очень&nbsp;красивое место, вокруг тишина и природа. Персонал&nbsp;приветливый,&nbsp;заботливый. Спасибо за&nbsp;классные&nbsp;выходные!</p></blockquote><figcaption>— Людмила, октябрь</figcaption></figure>
-    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">С</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Потрясающее место! Потрясающие&nbsp;виды, настоящая Нарния! Уютно. Идеально&nbsp;для&nbsp;семейного&nbsp;отдыха.</p></blockquote><figcaption>— Светлана, февраль</figcaption></figure>
+    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">Л</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Отличная база отдыха! Все&nbsp;свежее,&nbsp;новенькое, в домиках идеальная чистота и есть все&nbsp;необходимое. Очень&nbsp;красивое место, вокруг тишина и природа. Персонал&nbsp;приветливый, заботливый. Спасибо за&nbsp;классные&nbsp;выходные!</p></blockquote><figcaption>— Людмила, октябрь</figcaption></figure>
+    <figure class="rev-card"><div class="rev-top"><span class="rev-ava rev-ava--letter" aria-hidden="true">С</span><span class="rev-stars" role="img" aria-label="Оценка 5 из 5"></span></div><blockquote><p>Потрясающее место! Потрясающие&nbsp;виды, настоящая Нарния! Уютно.&nbsp;Идеально для&nbsp;семейного&nbsp;отдыха.</p></blockquote><figcaption>— Светлана, февраль</figcaption></figure>
     <div class="rev-ctrl">
       <button class="rev-btn" type="button" id="rev-prev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
       <button class="rev-btn" type="button" id="rev-next" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1817,11 +1847,11 @@
   <div class="road-grid">
     <div class="road-t">
       <h2 class="h2" id="road-h">Как добраться <em>до&nbsp;Нарнии</em></h2>
-      <p class="road-lead">Глэмпинг стоит на&nbsp;Павловском водохранилище, в&nbsp;118&nbsp;км от&nbsp;Уфы. Ехать на&nbsp;машине до&nbsp;лесного берега, на&nbsp;остров дальше на&nbsp;катере.</p>
+      <p class="road-lead">Глэмпинг стоит на&nbsp;Павловском водохранилище, в&nbsp;118&nbsp;км от&nbsp;Уфы. Ехать&nbsp;на&nbsp;машине до&nbsp;лесного берега, на&nbsp;остров дальше на&nbsp;катере.</p>
       <dl class="road-list">
         <div><dt>Нарния, лесной берег</dt><dd>Классические дома, Ковчег, таежная баня. Подъезд на&nbsp;машине, маршрут по&nbsp;кнопке ниже</dd></div>
-        <div><dt>Нарния Остров</dt><dd>А-фреймы, модульные бани, юрта, экоферма. Добираетесь с&nbsp;лесного берега на&nbsp;катере</dd></div>
-        <div><dt>Шлагбаум</dt><dd>На&nbsp;въезде шлагбаум. Напишите администратору, когда будете подъезжать</dd></div>
+        <div><dt>Нарния Остров</dt><dd>А-фреймы, модульные бани, юрта, экоферма. Добираетесь&nbsp;с&nbsp;лесного берега на&nbsp;катере</dd></div>
+        <div><dt>Шлагбаум</dt><dd>На&nbsp;въезде шлагбаум. Напишите&nbsp;администратору, когда будете подъезжать</dd></div>
       </dl>
       <div class="road-btns">
         <a class="cta" href="https://yandex.ru/maps/?rtext=~55.459549%2C56.534324&amp;rtt=auto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>Маршрут в&nbsp;Яндекс Картах</a>
@@ -2171,7 +2201,8 @@
     mv = +msel.value;
     if (desk.matches) { renderMonth(); return; }
     var d1 = new Date(firstM.getFullYear(), firstM.getMonth() + mv, 1);
-    var el = box.children[Math.max(idx[iso(d1)], todayI)];
+    // 1-е число текущего месяца может быть раньше начала ленты (с 8-го числа): тогда едем к сегодняшнему дню (2 дек)
+    var k1 = idx[iso(d1)], el = box.children[k1 === undefined ? todayI : Math.max(k1, todayI)];
     box.scrollTo({ left: el.offsetLeft - box.firstElementChild.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   // Листаешь ленту пальцем, и в списке меняется месяц, который виден слева
@@ -2407,7 +2438,9 @@
     $('sh-tl').textContent = 'Итого';
     $('sh-total').textContent = money(r.total);
     next.hidden = true; cta.hidden = false;
-    var msg = 'Здравствуйте! Хочу забронировать ' + t.acc + '☀️ на ' + rangeI(start, end) + ', ' + nightsText(end - start) + ', ' + guestsText(guests) + '.';
+    // год пишем, если выезд не в текущем году: «10–12 декабря 2027» (2 дек)
+    var yEnd = days[end].getFullYear(), yTxt = yEnd !== today.getFullYear() ? NB + yEnd : '';
+    var msg = 'Здравствуйте! Хочу забронировать ' + t.acc + '☀️ на ' + rangeI(start, end) + yTxt + ', ' + nightsText(end - start) + ', ' + guestsText(guests) + '.';
     if (r.extra.length) msg += '\nДопы: ' + r.extra.join(', ') + '.';
     msg += '\nСумма по сайту ' + money(r.total) + '.';
     cta.href = TG + '?text=' + encodeURIComponent(msg.replace(/\u00a0/g, ' '));
@@ -2493,7 +2526,12 @@
     busy = busyMap(null);
     if (start !== null && end !== null && !freeIn(busy, start, end)) { start = null; end = null; }
     else if (start !== null && busy[start]) start = null;
-    if (sheet.open) mBusy = busyMap(mType);
+    // окно брони уже открыто, а занятость пришла позже: если этот дом занят на выбранные даты, возвращаем к календарю (2 дек)
+    if (sheet.open) {
+      mBusy = busyMap(mType);
+      if (mR.s !== null && (mBusy[mR.s] || (mR.e !== null && !freeIn(mBusy, mR.s, mR.e)))) mR = { s: null, e: null };
+      if (mStep === 'ex' && (start === null || end === null || !freeIn(mBusy, start, end))) { render(); goStep('cal'); return; }
+    }
     render();
   }).catch(function () { load = 'err'; render(); });
 
@@ -2611,6 +2649,27 @@
         pin.style.setProperty('--y', ((box.top + oy + xy[1] * k - pr.top) / pr.height * 100).toFixed(2));
       });
     }
+    // Метка не должна лезть на заголовок, карточку дат, меню и за край экрана: такую прячем (2 дек)
+    function fitPins() {
+      var avoid = ['.brand', '.links', '.nav-cta', '.menu', '.eyebrow', '.title', '#daty', '.hero-dots'].map(function (q) { return document.querySelector('.hero ' + q) || document.querySelector(q); }).filter(Boolean);
+      SETS.forEach(function (st) {
+        if (!st.pins) return;
+        [].forEach.call(st.pins.querySelectorAll('.pin'), function (pin) {
+          pin.classList.remove('pin-off');
+          var t = pin.querySelector('.tag');
+          if (!t || !t.getClientRects().length) return;
+          var r = t.getBoundingClientRect();
+          var bad = r.right > innerWidth - 6 || r.left < 6 || avoid.some(function (e) {
+            var a = e.getBoundingClientRect();
+            return a.width && Math.min(a.right, r.right) - Math.max(a.left, r.left) > 2 && Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 2;
+          });
+          pin.classList.toggle('pin-off', bad);
+        });
+      });
+    }
+    var place0 = place;
+    place = function () { place0(); requestAnimationFrame(fitPins); };
+    setTimeout(fitPins, 1800);
     if (photo.complete) place(); else photo.addEventListener('load', place);
     SETS.slice(1).forEach(function (st) { if (st.photo) st.photo.addEventListener('load', place); });
     // Смена фото: сами по кругу (первое с метками дольше), плюс листание пальцем и точки (30 ноя, просьба Юры)
