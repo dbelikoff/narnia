@@ -2111,9 +2111,21 @@
   function guestsText(g) { return g + NB + plural(g, 'гость', 'гостя', 'гостей'); }
 
   // Цена дома за ночи с a по b-1: ночи на пятницу и субботу по выходной цене
+  // Цены на даты из админки (4 дек): особая цена на ночь важнее будней и выходных, Новый год важнее всего
+  var SPECIAL = [];
+  function specialFor(type, d) {
+    var s = iso(d), hit = null;
+    for (var i = 0; i < SPECIAL.length; i++) { var x = SPECIAL[i]; if (x.t === type && s >= x.from && s <= x.to) hit = x; }
+    return hit;
+  }
   function cost(type, a, b) {
     var wd = 0, we = 0, ny = 0, wdSum = 0, weSum = 0, nySum = 0, pr = PRICES[type] || PRICES.classic;
-    for (var k = a; k < b; k++) { var g = days[k].getDay(); if (isNY(days[k])) { ny++; nySum += pr.ny; } else if (g === 5 || g === 6) { we++; weSum += pr.we; } else { wd++; wdSum += pr.wd; } }
+    for (var k = a; k < b; k++) {
+      var g = days[k].getDay(), isWe = g === 5 || g === 6, sp = isNY(days[k]) ? null : specialFor(type, days[k]);
+      if (isNY(days[k])) { ny++; nySum += pr.ny; }
+      else if (isWe) { we++; weSum += sp ? sp.we : pr.we; }
+      else { wd++; wdSum += sp ? sp.wd : pr.wd; }
+    }
     return { wd: wd, we: we, ny: ny, wdSum: wdSum, weSum: weSum, nySum: nySum, sum: wdSum + weSum + nySum };
   }
   // Ближайшие даты той же длины, когда дом этого типа свободен
@@ -2550,6 +2562,10 @@
     var homes = p.homes || p, items = p.items || {};
     ORDER.forEach(function (t) {
       ['wd', 'we', 'ny'].forEach(function (k) { var v = homes[t] && homes[t][k]; if (okPrice(v, 500)) PRICES[t][k] = v; });
+    });
+    if (Array.isArray(p.dates)) SPECIAL = p.dates.filter(function (x) {
+      var day = /^\d{4}-\d{2}-\d{2}$/;
+      return x && PRICES[x.t] && typeof x.from === 'string' && typeof x.to === 'string' && day.test(x.from) && day.test(x.to) && x.from <= x.to && okPrice(x.wd, 500) && okPrice(x.we, 500);
     });
     Object.keys(items).forEach(function (id) {
       var v = items[id];
