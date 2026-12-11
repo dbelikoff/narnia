@@ -1333,16 +1333,16 @@
     .hero .pin--mleft .tag { left: auto; right: calc(var(--len) + 9px); top: 0; transform: translateY(-50%); }
   }
   /* ---------- связь, 10 дек: телефон в шапке, кнопки в углу экрана, Max рядом с Telegram ---------- */
-  .nav-tel { display: inline-flex; align-items: center; gap: 9px; margin-right: -24px; font-size: 14.5px; font-weight: 500; white-space: nowrap; color: var(--snow); text-shadow: 0 1px 10px rgba(0, 0, 0, .55); font-variant-numeric: lining-nums tabular-nums; transition: color .2s ease-out; }
-  .nav-tel svg { flex: none; width: 18px; height: 18px; color: var(--amber); }
-  .nav-tel:hover, .nav-tel:focus-visible { color: #ffe3b8; }
-  @media (max-width: 1199px) {
+  .nav-tel { display: inline-flex; align-items: center; gap: 9px; margin-right: -28px; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(245, 242, 234, .16); background: rgba(9, 16, 29, .46); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); font-size: 14.5px; font-weight: 500; white-space: nowrap; color: var(--snow); font-variant-numeric: lining-nums tabular-nums; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
+  .nav-tel svg { flex: none; width: 18px; height: 18px; color: var(--snow); }
+  .nav-tel:hover, .nav-tel:focus-visible { background: rgba(244, 184, 96, .3); border-color: rgba(244, 184, 96, .75); color: #ffe3b8; box-shadow: 0 10px 30px -12px rgba(244, 184, 96, .55); }
+  @media (max-width: 1139px) {
     .nav-tel { justify-content: center; width: 44px; height: 44px; margin-right: 0; border-radius: 50%; border: 1px solid rgba(245, 242, 234, .42); background: rgba(9, 16, 29, .18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-shadow: none; transition: background-color .2s ease-out, border-color .2s ease-out; }
     .nav-tel span { display: none; }
     .nav-tel svg { color: var(--snow); }
     .nav-tel:hover, .nav-tel:focus-visible { background: rgba(244, 184, 96, .3); border-color: rgba(244, 184, 96, .75); }
   }
-  @media (min-width: 900px) and (max-width: 1199px) { .nav-tel { flex: none; margin-right: -24px; border-color: rgba(245, 242, 234, .16); background: rgba(9, 16, 29, .46); } }
+  @media (min-width: 900px) and (max-width: 1139px) { .nav-tel { flex: none; margin-right: -24px; border-color: rgba(245, 242, 234, .16); background: rgba(9, 16, 29, .46); } }
   @media (min-width: 900px) and (max-width: 1099px) { .nav-tel { margin-right: 0; } }
   @media (max-width: 899px) { .nav-tel { margin-left: auto; } .nav-tel + .nav-cta { margin-left: 0; } }
 
@@ -1379,21 +1379,28 @@
   .road-btns .pick.via-max, .bk .via-max { margin-left: 0; }
   .ban-book ~ .via-max, .cta + .via-max { height: 54px; }
   .fun-link.via-max { margin-left: 20px; }
-  .bk .bk-go + .via-max { margin-top: 10px; }
-  .sh-max { flex: none; display: grid; place-items: center; height: 54px; padding: 0 18px; border-radius: 15px; border: 1px solid rgba(244, 184, 96, .55); color: #ffdca6; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color .2s ease-out; }
-  .sh-max:hover { background: rgba(244, 184, 96, .14); }
+  .bk .bk-go + .via-max { margin-top: 0; }
+  /* 11 дек, просьба Дмитрия: Max и телефон не второстепенные, так же заметны, как Telegram */
+  .cta.via-max svg { width: 20px; height: 20px; }
+  .ban-btns { display: inline-flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 26px; }
+  .ban-bottom .ban-btns .cta { justify-content: center; margin: 0; }
+  .has-max .bk-soon .bk-row { display: inline-flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .has-max .bk-soon .bk-row .cta { justify-content: center; }
+  .sh-foot .sh-max { gap: 0; }
   #sh-cta[hidden] + .sh-max { display: none; }
   .sh-foot #sh-cta { margin-left: auto; gap: 0; }
   @media (max-width: 899px) {
     .cta + .via-max { height: 48px; }
     .pick.via-max { display: flex; justify-content: center; margin-left: 0; margin-top: 10px; }
     .road-btns .pick.via-max { margin-top: 0; }
-    .sh-foot .sh-max { height: 48px; padding: 0 14px; border-radius: 13px; }
+    .cta.via-max { display: flex; justify-content: center; margin-left: 0; }
+    .ban-btns { display: flex; margin-top: 18px; }
+    .has-max .bk-soon .bk-row { display: flex; }
   }
-  /* узкий телефон с Max: в окне брони две короткие кнопки «Telegram» и «Max» */
-  @media (max-width: 374px) {
+  /* телефон с Max: в окне брони две равные кнопки «Telegram» и «Max» (11 дек) */
+  @media (max-width: 899px) {
     .has-max .sh-l { display: none; }
-    .has-max .sh-foot #sh-cta { padding: 0 14px; }
+    .has-max .sh-foot #sh-cta, .has-max .sh-foot .sh-max { flex: 1 1 0; justify-content: center; min-width: 0; max-width: 150px; padding: 0 12px; }
   }
   .copy-toast { position: fixed; z-index: 40; left: 50%; bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 84px)); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border-radius: 14px; background: #f5f2ea; color: #16140f; font-size: 15px; line-height: 1.35; text-align: center; box-shadow: 0 18px 50px -14px rgba(0, 0, 0, .8); opacity: 0; transform: translate(-50%, 8px); transition: opacity .2s ease-out, transform .2s ease-out; pointer-events: none; }
   .copy-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
@@ -3000,7 +3007,7 @@ document.querySelectorAll('.home').forEach(function (home) {
     '<svg class="i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.2a11 11 0 0 0 6.8 6.8L16 14l4 1.5v3A2 2 0 0 1 18 20.5 15.5 15.5 0 0 1 3.5 6 2 2 0 0 1 5.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
     '<svg class="i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
   var list = fab.querySelector('.fab-list'), tog = fab.querySelector('.fab-tog');
-  if (MAX) list.appendChild(link(MAX, 'fab-max', '<b>MAX</b>' + BUB + '<span>Написать в Max</span>', 'Написать в Max'));
+  if (MAX) list.appendChild(link(MAX, 'fab-max', '<b>MAX</b>' + BUB + '<span>Написать в&nbsp;Max</span>', 'Написать в Max'));
   list.appendChild(link(TGC + '?text=' + encodeURIComponent(HELLO), 'fab-tg', TGI + '<span>Написать в Telegram</span>', 'Написать в Telegram'));
   list.appendChild(link(TEL, 'fab-tel', PH + '<span>Позвонить</span>', 'Позвонить, +7 917 759-88-11'));
   document.body.appendChild(fab);
@@ -3028,14 +3035,20 @@ document.querySelectorAll('.home').forEach(function (home) {
   // Max рядом с кнопками брони в Telegram
   [].forEach.call(document.querySelectorAll('a[href^="' + TGC + '"]'), function (a) {
     if (a.closest('.nav, .fab, .foot') || a.id === 'sh-cta') return;
-    var fun = a.classList.contains('fun-link');
-    var m = link(MAX, (fun ? 'fun-link' : 'pick') + ' via-max', fun ? 'или в Max' : BUB + 'В Max', a.textContent.replace(/\s+/g, ' ').trim() + ' в Max');
+    var fun = a.classList.contains('fun-link'), big = a.classList.contains('cta');
+    var m = link(MAX, (fun ? 'fun-link' : big ? 'cta' : 'pick') + ' via-max', fun ? 'или в&nbsp;Max' : big ? BUB + 'Забронировать в&nbsp;Max' : BUB + 'В&nbsp;Max', a.textContent.replace(/\s+/g, ' ').trim() + ' в Max');
     m._tg = a;
     a.insertAdjacentElement('afterend', m);
+    if (big && a.parentElement.classList.contains('ban-bottom')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ban-btns';
+      a.insertAdjacentElement('beforebegin', wrap);
+      wrap.appendChild(a); wrap.appendChild(m);
+    }
   });
   var sh = document.getElementById('sh-cta');
   if (sh) {
-    var shm = link(MAX, 'sh-max', 'Max', 'Забронировать в Max');
+    var shm = link(MAX, 'cta sh-max', '<span class="sh-l">Забронировать в&nbsp;</span>Max', 'Забронировать в Max');
     shm._tg = sh;
     sh.insertAdjacentElement('afterend', shm);
   }
